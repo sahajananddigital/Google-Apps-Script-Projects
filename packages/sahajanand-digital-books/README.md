@@ -29,12 +29,15 @@ A full-featured accounting, invoicing, expense tracking, and ledger management s
 
 ---
 
-## 📊 Database Initialization & Migration Options
+## 📊 Google Sheets Add-on Architecture (Zero-ID & Marketplace Ready)
 
-The application supports seamless setup and data migration directly from the Web App:
+**Gurukul Books ERP** operates as a **Google Sheets Editor Add-on** (`@OnlyCurrentDoc`) designed for the **Google Workspace Marketplace**:
 
-1. **1-Click Clean Database Setup:**
-   Click **"Initialize Database"** in the Web App's **Migration** tab to automatically set up all 11 required Google Sheet tables with standard double-entry Chart of Accounts, number series, and default company settings.
+- **Zero Spreadsheet IDs & Zero Cross-File Access Issues**: Operates directly on the currently open Google Sheet (`SpreadsheetApp.getActiveSpreadsheet()`). No Spreadsheet IDs, `openById()`, or Drive permissions are ever needed.
+- **Minimal Marketplace OAuth Scopes**: Requests only `spreadsheets.currentonly` and `script.container.ui`.
+- **1-Click Launch from Google Sheets**: Open any Google Sheet and launch **Extensions → Gurukul Books ERP → Open Gurukul Books ERP** (full modal workspace) or **Open Quick Sidebar**.
+- **Multi-Organization Support**: To keep books for multiple businesses or financial years, simply open separate Google Sheets—each workbook is 100% isolated and private.
+- **1-Click Clean Database Setup**: Click **"Initialize Sheets & Headers"** in the Extensions menu or the **Migration** / **Settings** tab to create all 11 double-entry accounting sheets in the active workbook.
 2. **Download Generic Sample Templates:**
    Inside the **Migration** tab, you can instantly download:
    - **`Gurukul_Books_Sample_Migration_Template.xlsx`**: Pre-formatted Excel workbook ready for bulk data entry.
@@ -65,10 +68,10 @@ packages/sahajanand-digital-books/
 │   ├── frappe_books_migrator.py       # Universal Frappe Books SQLite migrator
 │   └── generate_sample_templates.py   # Sample template generator
 └── src/
-    ├── index.js                       # Server entrypoint exposing GAS functions
-    ├── server/                        # Backend Google Sheets logic
-    │   ├── webapp.js                  # doGet() HTML renderer
-    │   ├── db.js                      # Sheet schema & initDatabase()
+    ├── index.js                       # Server entrypoint exposing GAS & Add-on functions
+    ├── server/                        # Backend Google Sheets logic (@OnlyCurrentDoc)
+    │   ├── addon.js                   # onInstall, onOpen (createAddonMenu), Modal & Sidebar
+    │   ├── db.js                      # Active sheet schema & initDatabase() (no IDs)
     │   ├── invoice.js                 # Invoicing CRUD & numbering
     │   ├── payment.js                 # Payment receipt processing
     │   ├── expense.js                 # Business expense recording

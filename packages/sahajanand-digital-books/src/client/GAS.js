@@ -342,8 +342,7 @@ export const execGAS = (functionName, ...args) => {
             case 'getMigrationStatus':
               resolve({
                 success: true,
-                spreadsheetName: 'Demo Accounts & Invoices (GAS)',
-                spreadsheetUrl: '#',
+                spreadsheetName: 'Demo Accounts & Invoices (Active Sheet)',
                 totalRecords: mockState.invoices.length + mockState.payments.length + mockState.expenses.length + mockState.accounts.length + mockState.customers.length + mockState.items.length + mockState.journalEntries.length,
                 sheetCounts: {
                   Invoices: mockState.invoices.length,
@@ -384,63 +383,19 @@ export const execGAS = (functionName, ...args) => {
             case 'resetDatabase':
               resolve({ success: true, message: 'All sheets reset to blank schemas.' });
               break;
+            case 'initDatabase':
+            case 'ensureAllHeaders':
+              resolve({ success: true, message: 'Database sheets and headers verified and initialized successfully' });
+              break;
             case 'getDatabaseInfo':
               resolve({
                 configured: true,
-                spreadsheetId: mockState.currentSheetId || '1mockGurukulDbId',
-                spreadsheetName: mockState.currentSheetName || 'Gurukul Books - Financial ERP Database',
-                spreadsheetUrl: `https://docs.google.com/spreadsheets/d/${mockState.currentSheetId || '1mockGurukulDbId'}/edit`,
-                savedDatabases: mockState.savedDatabases || [
-                  { id: '1mockGurukulDbId', name: 'Gurukul Books - Financial ERP Database', url: 'https://docs.google.com/spreadsheets/d/1mockGurukulDbId/edit', lastUsed: new Date().toISOString() },
-                  { id: '1mockShikshaDbId', name: 'Shiksha Skills Institute - Database', url: 'https://docs.google.com/spreadsheets/d/1mockShikshaDbId/edit', lastUsed: new Date().toISOString() }
-                ],
-                message: 'Connected to mock database',
+                isAddonMode: true,
+                spreadsheetName: 'Gurukul Books - Active Sheet',
+                sheetCount: 11,
+                message: 'Connected to active Google Sheet',
               });
               break;
-            case 'switchDatabase': {
-              const targetId = args[0];
-              const found = (mockState.savedDatabases || []).find((d) => d.id === targetId);
-              const targetName = found ? found.name : 'Switched Google Sheet';
-              mockState.currentSheetId = targetId;
-              mockState.currentSheetName = targetName;
-              resolve({
-                success: true,
-                spreadsheetId: targetId,
-                spreadsheetName: targetName,
-                spreadsheetUrl: `https://docs.google.com/spreadsheets/d/${targetId}/edit`,
-                savedDatabases: mockState.savedDatabases || [],
-                message: `Switched active database to: ${targetName}`,
-              });
-              break;
-            }
-            case 'removeSavedDatabase': {
-              const removeId = args[0];
-              mockState.savedDatabases = (mockState.savedDatabases || []).filter((d) => d.id !== removeId);
-              resolve({ success: true, savedDatabases: mockState.savedDatabases });
-              break;
-            }
-            case 'createNewDatabaseFromUI': {
-              const name = args[0] || 'Gurukul Books - Financial ERP Database';
-              resolve({
-                success: true,
-                spreadsheetId: `mock_${Date.now()}`,
-                spreadsheetName: name,
-                spreadsheetUrl: 'https://docs.google.com/spreadsheets/d/mock/edit',
-                message: `Successfully created new database: ${name}`,
-              });
-              break;
-            }
-            case 'connectExistingSpreadsheet': {
-              const sheetInput = args[0] || '';
-              resolve({
-                success: true,
-                spreadsheetId: sheetInput.slice(0, 20) || 'custom_sheet_id',
-                spreadsheetName: 'Custom Connected Google Sheet',
-                spreadsheetUrl: sheetInput.startsWith('http') ? sheetInput : `https://docs.google.com/spreadsheets/d/${sheetInput}/edit`,
-                message: 'Successfully connected custom spreadsheet',
-              });
-              break;
-            }
             default:
               resolve({ success: true, message: 'Mock response' });
           }

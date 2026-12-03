@@ -27,6 +27,7 @@ const App = () => {
   const [accounts, setAccounts] = useState([]);
   const [journalEntries, setJournalEntries] = useState([]);
   const [settings, setSettings] = useState({});
+  const [activeSheetName, setActiveSheetName] = useState('');
   const [loading, setLoading] = useState(true);
 
   // Quick modals
@@ -80,7 +81,7 @@ const App = () => {
   const loadAllData = useCallback(async () => {
     setLoading(true);
     try {
-      const [invRes, payRes, expRes, custRes, itmRes, accRes, jvRes, setRes] = await Promise.all([
+      const [invRes, payRes, expRes, custRes, itmRes, accRes, jvRes, setRes, dbInfoRes] = await Promise.all([
         callGAS('getInvoices'),
         callGAS('getPayments'),
         callGAS('getExpenses'),
@@ -89,6 +90,7 @@ const App = () => {
         callGAS('getChartOfAccounts'),
         callGAS('getJournalEntries'),
         callGAS('getAppSettings'),
+        callGAS('getDatabaseInfo').catch(() => null),
       ]);
 
       setInvoices(toSafeArray(invRes));
@@ -98,6 +100,9 @@ const App = () => {
       setItems(toSafeArray(itmRes));
       setAccounts(toSafeArray(accRes));
       setJournalEntries(toSafeArray(jvRes));
+      if (dbInfoRes && dbInfoRes.spreadsheetName) {
+        setActiveSheetName(dbInfoRes.spreadsheetName);
+      }
       if (setRes) {
         try {
           const parsed = typeof setRes === 'string' ? JSON.parse(setRes) : setRes;
@@ -181,7 +186,9 @@ const App = () => {
                   {terminology.isInstitute ? 'Institute Books' : 'Books'}
                 </span>
               </h1>
-              <p className="text-xs text-slate-500 hidden sm:block">Accounting, Invoices, Expenses, Reports & General Ledger</p>
+              <p className="text-xs text-slate-500 hidden sm:block">
+                {activeSheetName ? `Active Workbook: ${activeSheetName} • ` : ''}Accounting, Invoices, Expenses, Reports & General Ledger
+              </p>
             </div>
           </div>
 

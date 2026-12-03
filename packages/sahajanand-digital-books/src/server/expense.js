@@ -4,18 +4,7 @@ import { getSheet, getSpreadsheet, SHEETS, SHEET_SCHEMAS, getRowsAsObjects, getN
  * Get all expenses, newest first
  */
 export const getExpenses = () => {
-  let expenses = getRowsAsObjects(SHEETS.EXPENSES);
-  // Auto-sync all 101 records (₹2,22,512.12) if the sheet currently only has partial rows (< 50)
-  if (expenses.length < 50) {
-    try {
-      const syncRes = syncExpensesFromJournalLedgers();
-      if (syncRes && syncRes.success && syncRes.count > expenses.length) {
-        expenses = getRowsAsObjects(SHEETS.EXPENSES);
-      }
-    } catch (e) {
-      console.warn('Auto-sync expenses warning:', e);
-    }
-  }
+  const expenses = getRowsAsObjects(SHEETS.EXPENSES);
   return JSON.stringify(expenses.reverse());
 };
 
@@ -103,16 +92,23 @@ export const syncExpensesFromJournalLedgers = () => {
     }
   });
 
-  // 5. Rewrite Expenses sheet with all 101 clean records
+  if (expenseRows.length === 0) {
+    return {
+      success: true,
+      totalExpenses: 0,
+      totalAmount: 0,
+      message: 'No expense entries found in JournalLedgers; existing Expenses preserved.',
+    };
+  }
+
+  // 5. Rewrite Expenses sheet with synced ledger records
   expSheet.clear();
   const headers = SHEET_SCHEMAS[SHEETS.EXPENSES];
   expSheet.getRange(1, 1, 1, headers.length).setValues([headers]);
   expSheet.getRange(1, 1, 1, headers.length).setFontWeight('bold').setBackground('#f1f5f9');
   expSheet.setFrozenRows(1);
 
-  if (expenseRows.length > 0) {
-    expSheet.getRange(2, 1, expenseRows.length, headers.length).setValues(expenseRows);
-  }
+  expSheet.getRange(2, 1, expenseRows.length, headers.length).setValues(expenseRows);
 
   return {
     success: true,

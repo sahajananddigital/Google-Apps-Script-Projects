@@ -8,7 +8,7 @@ const __dirname = dirname(__filename);
 
 /**
  * Custom Vite plugin to expose exported functions from the bundled IIFE module
- * to the global scope for Google Apps Script execution.
+ * to the global scope for Google Apps Script execution and enforce @OnlyCurrentDoc.
  */
 const viteExposeGasFunctions = () => ({
   name: 'vite-expose-gas-functions',
@@ -18,7 +18,7 @@ const viteExposeGasFunctions = () => ({
       const exposureCode = entryChunk.exports
         .map((fnName) => `function ${fnName}() { return ${options.name}.${fnName}.apply(this, arguments); }`)
         .join('\n');
-      entryChunk.code += `\n\n${exposureCode}`;
+      entryChunk.code = `/**\n * @OnlyCurrentDoc\n */\n${entryChunk.code}\n\n${exposureCode}`;
     }
   },
 });

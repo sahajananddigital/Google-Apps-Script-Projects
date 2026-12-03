@@ -34,10 +34,13 @@ export const importMigrationSheets = (payload = {}) => {
   try {
     const { sheetsData = {}, clearExisting = true } = payload;
     const ss = getSpreadsheet();
+    if (!ss) {
+      return { success: false, message: 'No active Google Sheet found. Please run this add-on inside a Google Sheet.' };
+    }
     const results = {};
 
     // First ensure base sheets and schema exist
-    initDatabase();
+    initDatabase(ss);
 
     for (const [sheetName, rows] of Object.entries(sheetsData)) {
       if (!rows || rows.length === 0) continue;
@@ -248,6 +251,13 @@ export const importExcelFile = (payload = {}) => {
 export const getMigrationStatus = () => {
   try {
     const ss = getSpreadsheet();
+    if (!ss) {
+      return {
+        success: false,
+        message: 'No active Google Sheet found.',
+        sheetCounts: {},
+      };
+    }
     const sheetCounts = {};
     let totalRecords = 0;
 
@@ -265,7 +275,6 @@ export const getMigrationStatus = () => {
     return {
       success: true,
       spreadsheetName: ss.getName(),
-      spreadsheetUrl: ss.getUrl(),
       totalRecords,
       sheetCounts,
     };
@@ -285,6 +294,9 @@ export const getMigrationStatus = () => {
 export const resetDatabase = () => {
   try {
     const ss = getSpreadsheet();
+    if (!ss) {
+      return { success: false, message: 'No active Google Sheet found.' };
+    }
     Object.values(SHEETS).forEach((name) => {
       const sheet = ss.getSheetByName(name);
       if (sheet && sheet.getLastRow() > 1) {
@@ -292,7 +304,7 @@ export const resetDatabase = () => {
       }
     });
     // Re-initialize default settings and number series
-    initDatabase();
+    initDatabase(ss);
     return { success: true, message: 'All tables cleared and default configuration reset.' };
   } catch (e) {
     return { success: false, message: e.toString() };
