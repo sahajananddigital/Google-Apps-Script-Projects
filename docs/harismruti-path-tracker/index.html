@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harismruti Path Tracker — Daily Reading Log</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>body { font-family: 'Inter', sans-serif; }</style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3">
+        <span class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-xl">📿</span>
+        <span>
+          <span class="font-extrabold text-slate-900 text-base tracking-tight block leading-tight">Harismruti Path Tracker</span>
+          <span class="text-[11px] text-slate-500 font-medium block">Daily Reading Log</span>
+        </span>
+      </a>
+      <nav class="flex items-center gap-4 text-xs font-semibold">
+        <span class="text-amber-600 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200">Home</span>
+        <a href="terms.html" class="text-slate-600 hover:text-amber-600 transition-colors">Terms of Service</a>
+        <a href="privacy.html" class="text-slate-600 hover:text-amber-600 transition-colors">Privacy Policy</a>
+      </nav>
+    </div>
+  </header>
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-12 flex-1 space-y-10">
+    <div class="space-y-4">
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-600 text-xs font-semibold">
+        <span class="flex h-2 w-2 rounded-full bg-amber-400"></span>
+        Runs inside your Google account &middot; Data stays in your Google Sheet
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">Harismruti Path Tracker</h1>
+      <p class="text-base text-slate-600 leading-relaxed max-w-2xl">
+        A small log for the daily Harismruti path. A reader submits their name, the date, and which path they completed, and it is appended to a Google Sheet.
+      </p>
+    </div>
+    <section class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="bg-white rounded-2xl p-5 border border-slate-200">
+        <h3 class="text-base font-bold text-slate-900">One submission, one row</h3>
+        <p class="text-sm text-slate-600 leading-relaxed mt-1.5">Each entry records the time it arrived, the reader's name, the date of completion, and the path title.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-5 border border-slate-200">
+        <h3 class="text-base font-bold text-slate-900">Open submission form</h3>
+        <p class="text-sm text-slate-600 leading-relaxed mt-1.5">The form is served as a web app, so a reader can submit without opening the spreadsheet.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 sm:col-span-2">
+        <h3 class="text-base font-bold text-slate-900">Nothing leaves the sheet</h3>
+        <p class="text-sm text-slate-600 leading-relaxed mt-1.5">Submissions are written straight into the spreadsheet the script is bound to. There is no separate database.</p>
+      </div>
+    </section>
+    <section class="bg-white rounded-2xl p-6 border border-slate-200 space-y-2">
+      <h2 class="text-base font-bold text-slate-900">Where your data lives</h2>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        Harismruti Path Tracker stores everything in the Google Sheet it is attached to. There is no separate server and no database run by Sahajanand Digital.
+        Read the <a href="privacy.html" class="text-amber-600 font-semibold underline">privacy policy</a> for the exact permissions it asks for.
+      </p>
+    </section>
+  </main>
+  <footer class="bg-white border-t border-slate-200 py-6 mt-12 text-xs text-slate-500">
+    <div class="max-w-4xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p>&copy; 2026 Sahajanand Digital. Harismruti Path Tracker.</p>
+      <div class="flex gap-4 font-medium">
+        <a href="../index.html" class="hover:text-slate-800">All apps</a>
+        <a href="terms.html" class="hover:text-slate-800">Terms of Service</a>
+        <a href="privacy.html" class="hover:text-slate-800">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

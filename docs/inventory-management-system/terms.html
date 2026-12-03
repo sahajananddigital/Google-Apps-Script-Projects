@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms of Service — Gurukul Inventory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>body { font-family: 'Inter', sans-serif; }</style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3">
+        <span class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-xl">📦</span>
+        <span>
+          <span class="font-extrabold text-slate-900 text-base tracking-tight block leading-tight">Gurukul Inventory</span>
+          <span class="text-[11px] text-slate-500 font-medium block">Stock &amp; Store Management</span>
+        </span>
+      </a>
+      <nav class="flex items-center gap-4 text-xs font-semibold">
+        <a href="index.html" class="text-slate-600 hover:text-emerald-600 transition-colors">Home</a>
+        <span class="text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">Terms of Service</span>
+        <a href="privacy.html" class="text-slate-600 hover:text-emerald-600 transition-colors">Privacy Policy</a>
+      </nav>
+    </div>
+  </header>
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-12 flex-1">
+    <article class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 space-y-8">
+      <div class="border-b border-slate-100 pb-6">
+        <h1 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">Terms of Service</h1>
+        <p class="text-xs text-slate-400 mt-2 font-medium">Last updated: December 3, 2026</p>
+      </div>
+
+      <section class="space-y-3">
+        <h2 class="text-lg font-bold text-slate-900">1. Agreement</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">Using Gurukul Inventory means you accept these terms. If you do not, do not install or open it.</p>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-lg font-bold text-slate-900">2. What it does</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Gurukul Inventory tracks stock across the gurukul store and the gurukul itself: item intake, sales and issues, category-wise stock, and a transaction log, all inside one Google Sheet.
+          It runs in your browser and in your Google Apps Script project. Your records stay in your spreadsheet, and the developers do not host a copy of them.
+        </p>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-lg font-bold text-slate-900">3. Your responsibilities</h2>
+        <ul class="list-disc pl-5 text-sm text-slate-600 space-y-2 leading-relaxed">
+          <li><strong>Stock figures are operational, not audited.</strong> Quantities and values shown by the application are computed from the rows in your sheet. They are a working record, not an audited inventory or a tax valuation.</li>
+          <li><strong>The account it runs under.</strong> You are responsible for the Google account that authorizes and runs the script, including who else can open that spreadsheet.</li>
+          <li><strong>Your own copies.</strong> Google Drive is the only copy of your data. Keep your own backup if losing the spreadsheet would matter.</li>
+        </ul>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-lg font-bold text-slate-900">4. Your data stays yours</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">Everything the application writes into your spreadsheet belongs to you. The source code is licensed under the MIT License; that license covers the code, not your data.</p>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-lg font-bold text-slate-900">5. No warranty</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          The application is provided as is, without warranty of any kind. It depends on Google Sheets and Google Apps Script, and it will stop working when those services do. Nothing here is financial, legal, or tax advice.
+        </p>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-lg font-bold text-slate-900">6. Liability</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          To the extent the law allows, the developers are not liable for loss of data, loss of money, or any other loss resulting from the use of, or inability to use, the application. Because your data lives in your own spreadsheet, uninstalling the application does not delete it.
+        </p>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-lg font-bold text-slate-900">7. Contact</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          <a href="mailto:support@sahajananddigital.com" class="text-emerald-600 font-semibold underline">support@sahajananddigital.com</a> &middot;
+          <a href="https://github.com/sahajananddigital/Google-Apps-Script-Projects" class="text-emerald-600 font-semibold underline">github.com/sahajananddigital/Google-Apps-Script-Projects</a>
+        </p>
+      </section>
+    </article>
+  </main>
+  <footer class="bg-white border-t border-slate-200 py-6 mt-12 text-xs text-slate-500">
+    <div class="max-w-4xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p>&copy; 2026 Sahajanand Digital. Gurukul Inventory.</p>
+      <div class="flex gap-4 font-medium">
+        <a href="../index.html" class="hover:text-slate-800">All apps</a>
+        <a href="terms.html" class="hover:text-slate-800">Terms of Service</a>
+        <a href="privacy.html" class="hover:text-slate-800">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

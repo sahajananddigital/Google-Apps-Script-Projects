@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gurukul Accounts — Vouchers, Donations & Passes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>body { font-family: 'Inter', sans-serif; }</style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3">
+        <span class="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-xl">📒</span>
+        <span>
+          <span class="font-extrabold text-slate-900 text-base tracking-tight block leading-tight">Gurukul Accounts</span>
+          <span class="text-[11px] text-slate-500 font-medium block">Vouchers, Donations &amp; Passes</span>
+        </span>
+      </a>
+      <nav class="flex items-center gap-4 text-xs font-semibold">
+        <span class="text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg border border-indigo-200">Home</span>
+        <a href="terms.html" class="text-slate-600 hover:text-indigo-600 transition-colors">Terms of Service</a>
+        <a href="privacy.html" class="text-slate-600 hover:text-indigo-600 transition-colors">Privacy Policy</a>
+      </nav>
+    </div>
+  </header>
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-12 flex-1 space-y-10">
+    <div class="space-y-4">
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-600 text-xs font-semibold">
+        <span class="flex h-2 w-2 rounded-full bg-indigo-400"></span>
+        Runs inside your Google account &middot; Data stays in your Google Sheet
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">Gurukul Accounts</h1>
+      <p class="text-base text-slate-600 leading-relaxed max-w-2xl">
+        Day-to-day money handling for a gurukul: expense and receipt vouchers, donation records with a donor register, food passes, gate passes, and a daily summary, stored in Google Sheets.
+      </p>
+    </div>
+    <section class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="bg-white rounded-2xl p-5 border border-slate-200">
+        <h3 class="text-base font-bold text-slate-900">Vouchers</h3>
+        <p class="text-sm text-slate-600 leading-relaxed mt-1.5">Record a voucher with its date, type, amount, ledger, department, and the person it concerns, and review the most recent entries.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-5 border border-slate-200">
+        <h3 class="text-base font-bold text-slate-900">Donations and donor register</h3>
+        <p class="text-sm text-slate-600 leading-relaxed mt-1.5">Log a donation and look up a donor by phone number, so repeat donors do not have to be retyped.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-5 border border-slate-200">
+        <h3 class="text-base font-bold text-slate-900">Food passes</h3>
+        <p class="text-sm text-slate-600 leading-relaxed mt-1.5">Issue a food pass and read the current food pass price from the sheet.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-5 border border-slate-200">
+        <h3 class="text-base font-bold text-slate-900">Gate passes</h3>
+        <p class="text-sm text-slate-600 leading-relaxed mt-1.5">Record a gate pass against the same spreadsheet.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 sm:col-span-2">
+        <h3 class="text-base font-bold text-slate-900">Daily report</h3>
+        <p class="text-sm text-slate-600 leading-relaxed mt-1.5">Pull the day's entries together into one report instead of scanning each sheet by hand.</p>
+      </div>
+    </section>
+    <section class="bg-white rounded-2xl p-6 border border-slate-200 space-y-2">
+      <h2 class="text-base font-bold text-slate-900">Where your data lives</h2>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        Gurukul Accounts stores everything in the Google Sheet it is attached to. There is no separate server and no database run by Sahajanand Digital.
+        Read the <a href="privacy.html" class="text-indigo-600 font-semibold underline">privacy policy</a> for the exact permissions it asks for.
+      </p>
+    </section>
+  </main>
+  <footer class="bg-white border-t border-slate-200 py-6 mt-12 text-xs text-slate-500">
+    <div class="max-w-4xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p>&copy; 2026 Sahajanand Digital. Gurukul Accounts.</p>
+      <div class="flex gap-4 font-medium">
+        <a href="../index.html" class="hover:text-slate-800">All apps</a>
+        <a href="terms.html" class="hover:text-slate-800">Terms of Service</a>
+        <a href="privacy.html" class="hover:text-slate-800">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
