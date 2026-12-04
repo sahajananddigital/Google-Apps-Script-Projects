@@ -9,7 +9,7 @@ The pages these URLs point at are in this folder.
 | **Home page** | `https://sahajananddigital.github.io/Google-Apps-Script-Projects/inventory-management-system/` |
 | **Privacy policy** | `https://sahajananddigital.github.io/Google-Apps-Script-Projects/inventory-management-system/privacy.html` |
 | **Terms of service** | `https://sahajananddigital.github.io/Google-Apps-Script-Projects/inventory-management-system/terms.html` |
-| **Developer contact** | `support@sahajananddigital.com` |
+| **Developer contact** | `support@sahajananddigital.in` |
 
 ## Scopes to declare
 

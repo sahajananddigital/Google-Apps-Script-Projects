@@ -16,6 +16,7 @@ import SettingsManager from './components/SettingsManager';
 import TemplateCustomizer from './components/TemplateCustomizer';
 import MigrationTool from './components/MigrationTool';
 import InvoiceViewer from './components/InvoiceViewer';
+import defaultAppLogo from './assets/app-icon-128x128.png';
 
 const App = () => {
   const [activeTab, setActiveTab] = useState('dashboard'); // 'dashboard' | 'invoices' | 'payments' | 'expenses' | 'accounting' | 'reports' | 'customers' | 'services' | 'settings' | 'migration' | 'template_customizer'
@@ -155,9 +156,11 @@ const App = () => {
                     }}
                   />
                 ) : (
-                  <div className="h-10 w-10 md:h-12 md:w-12 rounded-xl bg-blue-600 text-white font-black flex items-center justify-center text-sm shadow-sm">
-                    {String(companyDisplayName || '').slice(0, 2).toUpperCase()}
-                  </div>
+                  <img
+                    className="h-10 w-10 md:h-12 md:w-12 object-contain rounded-xl shadow-sm"
+                    src={defaultAppLogo}
+                    alt={companyDisplayName}
+                  />
                 )}
               </a>
             ) : (
@@ -172,9 +175,11 @@ const App = () => {
                     }}
                   />
                 ) : (
-                  <div className="h-10 w-10 md:h-12 md:w-12 rounded-xl bg-blue-600 text-white font-black flex items-center justify-center text-sm shadow-sm">
-                    {String(companyDisplayName || '').slice(0, 2).toUpperCase()}
-                  </div>
+                  <img
+                    className="h-10 w-10 md:h-12 md:w-12 object-contain rounded-xl shadow-sm"
+                    src={defaultAppLogo}
+                    alt={companyDisplayName}
+                  />
                 )}
               </div>
             )}

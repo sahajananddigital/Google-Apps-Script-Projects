@@ -14,7 +14,7 @@ This document contains the exact information, verified assets, and compliant leg
 | **Application Home Page** | `https://sahajananddigital.github.io/Google-Apps-Script-Projects/sahajanand-digital-books/` | Hosted via GitHub Pages (or `https://yourdomain.com/`). Full landing page created at [docs/sahajanand-digital-books/index.html](file:///Users/multidots/Documents/Github/Google-Apps-Script-Projects/docs/sahajanand-digital-books/index.html). |
 | **Application Privacy Policy Link** | `https://sahajananddigital.github.io/Google-Apps-Script-Projects/sahajanand-digital-books/privacy.html` | Strictly includes the mandatory **Google API Services User Data Policy / Limited Use** clause. Full document at [docs/sahajanand-digital-books/privacy.html](file:///Users/multidots/Documents/Github/Google-Apps-Script-Projects/docs/sahajanand-digital-books/privacy.html). |
 | **Application Terms of Service Link** | `https://sahajananddigital.github.io/Google-Apps-Script-Projects/sahajanand-digital-books/terms.html` | Complete terms covering user data ownership, licensing, and liability. Full document at [docs/sahajanand-digital-books/terms.html](file:///Users/multidots/Documents/Github/Google-Apps-Script-Projects/docs/sahajanand-digital-books/terms.html). |
-| **Developer Contact Email** | `support@sahajananddigital.com` *(or your primary email)* | Used by Google to notify you about project policy or security reviews. |
+| **Developer Contact Email** | `support@sahajananddigital.in` *(or your primary email)* | Used by Google to notify you about project policy or security reviews. |
 
 ---
 

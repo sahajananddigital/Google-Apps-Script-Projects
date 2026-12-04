@@ -9,7 +9,7 @@ The pages these URLs point at are in this folder.
 | **Home page** | `https://sahajananddigital.github.io/Google-Apps-Script-Projects/gurukul-account-manager/` |
 | **Privacy policy** | `https://sahajananddigital.github.io/Google-Apps-Script-Projects/gurukul-account-manager/privacy.html` |
 | **Terms of service** | `https://sahajananddigital.github.io/Google-Apps-Script-Projects/gurukul-account-manager/terms.html` |
-| **Developer contact** | `support@sahajananddigital.com` |
+| **Developer contact** | `support@sahajananddigital.in` |
 
 ## Scopes to declare
 
